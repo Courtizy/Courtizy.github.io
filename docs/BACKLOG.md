@@ -26,7 +26,7 @@ Implementation, verification and deployment are reported separately. Merging, pu
 |---|---|---|---|---|---|
 | Hub | Live | courtizy.github.io/ | `Courtizy.github.io` @ `b71624b` | GitHub's built-in Pages build from `main` (deployed `b71624b`) | None before this sprint; `Checks` workflow added in this sprint's PR |
 | Valuation Model | Live (LBO scaffolded only) | /valuation/ | `valuation` @ `3784c1d`, v0.10.1 | `Pages` workflow (deployed `3784c1d`, 2026-11-09) | `Tests`, `Pipeline`, `Refresh` (weekly; cancelled 11-02 and 11-16) |
-| Turn Pattern Sustainability | Live in the browser (Pyodide); public inputs only | /TPS-Monte-Carlo-Simulation/ | `TPS-Monte-Carlo-Simulation` @ `167075b` | `Test and publish` (deployed `167075b`) | 140 tests incl. golden outputs, seeds, convergence, model-logic doc |
+| Turn Pattern Sustainability | Live in the browser (Pyodide); public inputs only | /tps/ (renamed from TPS-Monte-Carlo-Simulation 2026-11-30) | `tps` @ `167075b` | `Test and publish` (deployed `167075b`) | 140 tests incl. golden outputs, seeds, convergence, model-logic doc |
 | Research & Analysis | Live: Study 01 final (v2); Study 02 planned | /research/ | `research` @ `85a3370` | `Pages` workflow renders notebooks over committed JSON (deployed `85a3370`) | `Tests` (21), `Study` (manual full rerun on SEC data) |
 | Project ROI | Planned: no repository or code | none | none | none | none |
 | Shared Core | Planned. Prototype exists as `valuation/src/valuation/_core/` | none | inside `valuation` | none | covered by valuation tests |

@@ -1,7 +1,7 @@
 """Check the homepage's two example previews against the JSON the live models publish.
 
 The hub (home/previews.js) reads, in the browser, from the same origin:
-  TPS-Monte-Carlo-Simulation/data/presets.json -> preset_<default>.json   (aircraft ready vs needed, Mon-Fri)
+  tps/data/presets.json -> preset_<default>.json   (aircraft ready vs needed, Mon-Fri)
   valuation/data/index.json -> AAPL's latest comparison.json            (football field of the weighted methods)
 and shows a few numbers from each without recalculating anything. This script checks the same contract in
 Python, so a renamed field or a changed file fails CI instead of quietly showing the fallback line.
@@ -21,7 +21,7 @@ import sys
 import urllib.request
 
 SITE = "https://courtizy.github.io/"
-TPS = "TPS-Monte-Carlo-Simulation/data/"
+TPS = "tps/data/"
 VAL = "valuation/data/"
 VAL_TICKER = "AAPL"   # the company the Valuation app opens on
 DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri")

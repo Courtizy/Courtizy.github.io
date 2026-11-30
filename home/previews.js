@@ -3,7 +3,7 @@
 // If a file is missing or its shape changes, the preview quietly falls back to a one-line note and the
 // row still works as a plain link. scripts/check_previews.py checks the same contract in CI.
 (() => {
-  const TPS = "TPS-Monte-Carlo-Simulation/data/";
+  const TPS = "tps/data/";
   const VAL = "valuation/data/";      // the live data the app opens on (Apple), not the demo
   const VAL_TICKER = "AAPL";
   const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
