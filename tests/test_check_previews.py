@@ -19,7 +19,7 @@ def test_published_files_pass_and_show_the_engine_numbers():
     vp, vs = cp.check_valuation(INDEX, COMPARISON)
     assert tp == [] and vp == []
     # Independent of the script: 0.935 of 2,000 weeks rounds to 94%; Wednesday is the one day TPS marks "At risk".
-    assert ts["headline"] == "94% of weeks meet the plan" and ts["flagged"] == ["Wed"] and ts["runs"] == 2000
+    assert ts["headline"] == "94% of weeks meet every requirement" and ts["flagged"] == ["Wed"] and ts["runs"] == 2000
     # Apple: the DCF carries all the weight, no market price is published, and the range matches the app's
     # headline to the cent ($83.19–$175.28, from blend p10 83.186 and p90 175.283).
     assert vs["headline"] == "$83.19–$175.28 a share" and vs["rows"] == ["dcf"] and vs["price"] is None

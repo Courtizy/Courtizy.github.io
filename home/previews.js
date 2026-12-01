@@ -114,7 +114,9 @@
     const hi = Math.max(...days.map((d) => Math.max(d.available_p90, d.needed))) + 1;
     const y = (v) => ((v - lo) / (hi - lo)) * 100 + "%";
 
-    const said = days.map((d) => `${d.day} ${d.available_p10} to ${d.available_p90} ready (median ${d.available_p50}), ${d.needed} needed${d.status !== "good" ? `, ${d.status_label.toLowerCase()}` : ""}`).join("; ");
+    // Each day's miss share is the engine's p_day_met read the other way round, as the Results page shows it.
+    const miss = (d) => (isNum(d.p_day_met) ? `${Math.round((1 - d.p_day_met) * 100)}%` : d.status_label);
+    const said = days.map((d) => `${d.day} ${d.available_p10} to ${d.available_p90} ready (median ${d.available_p50}), ${d.needed} needed, misses its schedule in ${miss(d)} of weeks`).join("; ");
     const chart = h("div", { class: "days", role: "img",
       "aria-label": `Aircraft ready at each day's first go against aircraft needed, middle 80% of simulated weeks. ${said}.` },
       h("div", { class: "days__axis", "aria-hidden": "true" },
@@ -128,20 +130,27 @@
           h("span", { class: "days__mid", style: { bottom: y(d.available_p50) } }),
           h("span", { class: "days__need", style: { bottom: y(d.needed) } })),
         h("span", { class: "days__day" }, d.day),
-        h("span", { class: "days__flag" }, d.status !== "good" ? d.status_label : ""))));
+        h("span", { class: "days__flag" }, d.status !== "good" ? miss(d) : ""))));
 
+    // The best change the model tested, and the risk before and after it (TPS Results, section 4).
+    const LEVEL = { L: "Low", M: "Medium", H: "High", EH: "Extremely high" };
+    const r = p.insights && p.insights.risk;
+    const best = r && r.recommended ? (r.changes || []).find((c) => c.label === r.recommended) : null;
     slot.replaceChildren(
-      h("p", { class: "pv__answer" }, h("span", { class: "num" }, pct(share)), " of weeks meet the plan"),
-      h("p", { class: "pv__caption" }, `Share of simulated weeks that meet every requirement. Example: ${p.unit_name.toLowerCase().replace(/^synthetic/, "a synthetic")}, ${p.scenario_label.toLowerCase()}, ${p.simulation.runs.toLocaleString("en-US")} runs.`),
+      h("p", { class: "pv__answer" }, h("span", { class: "num" }, pct(share)), " of weeks meet every requirement"),
+      h("p", { class: "pv__caption" }, `Share of simulated weeks that fly every sortie, meet the weekly total and have enough aircraft ready next Monday. Example: the ${p.unit_name} (synthetic), ${p.scenario_label.toLowerCase()}, ${p.simulation.runs.toLocaleString("en-US")} runs.`),
       chart,
       h("p", { class: "pv__legend", "aria-hidden": "true" },
         h("span", {}, h("span", { class: "key key--bar" }), " aircraft ready, middle 80% of weeks"),
         h("span", {}, h("span", { class: "key key--mid" }), " median"),
-        h("span", {}, h("span", { class: "key key--need" }), " aircraft needed")),
-      p.binding && isNum(p.binding.p_day_met)
-        ? h("p", { class: "pv__note" }, `Binding constraint: ${p.binding.requirement} holds in ${pct(p.binding.p_day_met)} of weeks.`) : null);
+        h("span", {}, h("span", { class: "key key--need" }), " aircraft needed"),
+        h("span", {}, "% under each day: weeks it misses its schedule")),
+      best && isNum(best.probability_success)
+        ? h("p", { class: "pv__note" }, `Best change tested: ${best.label}, ${pct(best.probability_success)} of weeks. Risk ${LEVEL[r.initial_overall] || r.initial_overall} → ${LEVEL[r.residual_overall] || r.residual_overall}.`)
+        : p.binding && isNum(p.binding.p_day_met)
+          ? h("p", { class: "pv__note" }, `Binding constraint: ${p.binding.requirement} holds in ${pct(p.binding.p_day_met)} of weeks.`) : null);
     slot.removeAttribute("aria-busy");
-    answerFirst("tps", pct(share), "of simulated weeks meet the plan");
+    answerFirst("tps", pct(share), "of simulated weeks meet every requirement");
     proof("runs", `${p.simulation.runs.toLocaleString("en-US")} seeded runs per result`);
   }
 
