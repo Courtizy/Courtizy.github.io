@@ -132,7 +132,7 @@
         h("span", { class: "days__day" }, d.day),
         h("span", { class: "days__flag" }, d.status !== "good" ? miss(d) : ""))));
 
-    // The best change the model tested, and the risk before and after it (TPS Results, section 4).
+    // The change TPS recommends (schedule first, then spares, 2407 adds last) and the risk before and after it (TPS Results, section 4).
     const LEVEL = { L: "Low", M: "Medium", H: "High", EH: "Extremely high" };
     const r = p.insights && p.insights.risk;
     const best = r && r.recommended ? (r.changes || []).find((c) => c.label === r.recommended) : null;
@@ -146,7 +146,7 @@
         h("span", {}, h("span", { class: "key key--need" }), " aircraft needed"),
         h("span", {}, "% under each day: weeks it misses its schedule")),
       best && isNum(best.probability_success)
-        ? h("p", { class: "pv__note" }, `Best change tested: ${best.label}, ${pct(best.probability_success)} of weeks. Risk ${LEVEL[r.initial_overall] || r.initial_overall} → ${LEVEL[r.residual_overall] || r.residual_overall}.`)
+        ? h("p", { class: "pv__note" }, `Recommended: ${r.recommended_name || best.label}, ${pct(best.probability_success)} of weeks. Risk ${LEVEL[r.initial_overall] || r.initial_overall} → ${LEVEL[r.residual_overall] || r.residual_overall}.`)
         : p.binding && isNum(p.binding.p_day_met)
           ? h("p", { class: "pv__note" }, `Binding constraint: ${p.binding.requirement} holds in ${pct(p.binding.p_day_met)} of weeks.`) : null);
     slot.removeAttribute("aria-busy");
